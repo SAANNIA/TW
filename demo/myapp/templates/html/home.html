@@ -64,6 +64,7 @@
               <p><strong>{{ review.email }}</strong> ({{ review.date|date:"d.m.Y H:i" }})</p>
               <p>Rating: {{ review.rating }}</p>
               <p>{{ review.comment }}</p>
+              <a href="{% url 'update_review' review.id %}">Update</a>
             </li>
           {% empty %}
             <li>Nu există încă recenzii.</li>
