@@ -58,20 +58,22 @@
       
       <section class="reviews">
         <h2>Reviews</h2>
-        <ul>
+        <ul class="review-list">
           {% for review in reviews %}
-            <li>
-              <p><strong>{{ review.email }}</strong> ({{ review.date|date:"d.m.Y H:i" }})</p>
-              <p>Rating: {{ review.rating }}</p>
-              <p>{{ review.comment }}</p>
-              <a href="{% url 'update_review' review.id %}">Update</a>
-              <a href="{% url 'delete_review' review.id %}">Delete</a>
+            <li class="review-card">
+              <p class="review-meta"><strong>{{ review.email }}</strong> · {{ review.date|date:"d.m.Y H:i" }}</p>
+              <p class="review-rating">Rating: {{ review.rating }}/5</p>
+              <p class="review-comment">{{ review.comment }}</p>
+              <div class="review-actions">
+                <a href="{% url 'update_review' review.id %}" class="btn-small">Update</a>
+                <a href="{% url 'delete_review' review.id %}" class="btn-small btn-danger">Delete</a>
+              </div>
             </li>
           {% empty %}
-            <li>Nu există încă recenzii.</li>
+            <li class="review-empty">Nu există încă recenzii.</li>
           {% endfor %}
         </ul>
-        <a href="{% url 'submit_review' %}">Leave a Review</a>
+        <a href="{% url 'submit_review' %}" class="btn-leave">Leave a Review</a>
       </section>
       
       {% endblock %}
