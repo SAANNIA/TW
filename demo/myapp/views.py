@@ -1,4 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+
+from .forms import ReviewForm
+from .models import Review
 
 
 def loadingscreen(request):
@@ -14,7 +17,8 @@ def register(request):
 
 
 def home(request):
-    return render(request, "html/home.html")
+    reviews = Review.objects.all().order_by("-date")
+    return render(request, "html/home.html", {"reviews": reviews})
 
 
 def chatbot(request):
@@ -31,3 +35,14 @@ def galerie(request):
     
 def books(request):
     return render(request, "html/books.html")
+
+    
+def submit_review(request):
+    if request.method == "POST":
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect("home")
+    else:
+        form = ReviewForm()
+    return render(request, "html/submit_review.html", {"form": form})

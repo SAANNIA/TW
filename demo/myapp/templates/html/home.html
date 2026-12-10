@@ -55,6 +55,23 @@
           <a href="{% url 'chatbot' %}" class="btn">Vezi mai mult</a>
         </article>
       </section>
+      
+      <section class="reviews">
+        <h2>Reviews</h2>
+        <ul>
+          {% for review in reviews %}
+            <li>
+              <p><strong>{{ review.email }}</strong> ({{ review.date|date:"d.m.Y H:i" }})</p>
+              <p>Rating: {{ review.rating }}</p>
+              <p>{{ review.comment }}</p>
+            </li>
+          {% empty %}
+            <li>Nu există încă recenzii.</li>
+          {% endfor %}
+        </ul>
+        <a href="{% url 'submit_review' %}">Leave a Review</a>
+      </section>
+      
       {% endblock %}
     </main>
 
