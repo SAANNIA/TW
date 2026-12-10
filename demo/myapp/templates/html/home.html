@@ -65,6 +65,7 @@
               <p>Rating: {{ review.rating }}</p>
               <p>{{ review.comment }}</p>
               <a href="{% url 'update_review' review.id %}">Update</a>
+              <a href="{% url 'delete_review' review.id %}">Delete</a>
             </li>
           {% empty %}
             <li>Nu există încă recenzii.</li>
