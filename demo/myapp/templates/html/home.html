@@ -65,6 +65,7 @@
               <p class="post-date">Posted on {{ post.post_date|date:"d.m.Y" }}</p>
               <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-small" />
               <p>{{ post.paragraph }}</p>
+              <a href="{% url 'post_detail' post.id %}" class="post-link">Detalii</a>
             </article>
           {% empty %}
             <p class="post-empty">Nu există încă postări.</p>
