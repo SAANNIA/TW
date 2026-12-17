@@ -56,6 +56,22 @@
         </article>
       </section>
       
+      <section class="posts">
+        <h2>Postări</h2>
+        <div class="post-list">
+          {% for post in posts %}
+            <article class="post">
+              <h3 class="post-title">{{ post.title }}</h3>
+              <p class="post-date">Posted on {{ post.post_date|date:"d.m.Y" }}</p>
+              <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-small" />
+              <p>{{ post.paragraph }}</p>
+            </article>
+          {% empty %}
+            <p class="post-empty">Nu există încă postări.</p>
+          {% endfor %}
+        </div>
+      </section>
+
       <section class="reviews">
         <h2>Reviews</h2>
         <ul class="review-list">
